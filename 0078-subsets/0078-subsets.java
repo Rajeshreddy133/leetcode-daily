@@ -1,16 +1,18 @@
 class Solution {
     public List<List<Integer>> subsets(int[] nums) {
-        List<List<Integer>> ans = new ArrayList<>();
-        ans.add(new ArrayList<>());
-
-        for (int num : nums) {
-            int size = ans.size();
-            for (int i = 0; i < size; i++) {
-                List<Integer> temp = new ArrayList<>(ans.get(i));
-                temp.add(num);
-                ans.add(temp);
-            }
+        List<List<Integer>>res=new ArrayList();
+        List<Integer>list=new ArrayList();
+        bt(nums,0,list,res);
+        return res;
+    }
+    void bt(int nums[],int idx,List<Integer>list,List<List<Integer>>res){
+        if(idx==nums.length){
+            res.add(new ArrayList<>(list));
+            return;
         }
-        return ans;
+        list.add(nums[idx]);
+        bt(nums,idx+1,list,res);
+        list.remove(list.size()-1);
+        bt(nums,idx+1,list,res);
     }
 }
